@@ -1,0 +1,29 @@
+# arch_probe.py spot check, 2026-12-13, run through safe.sh, bf16, gradient checkpointing
+RUN --config moe700 --batch 2 --seq 8192 --steps 5 --checkpointing
+  "config": "moe700",
+  "batch": 2,
+  "seq": 8192,
+  "tokens_per_s": 9478,
+  "peak_alloc_gib": 8.36,
+exit=0 hottest_junction=84C
+RUN --config moe700 --batch 1 --seq 32768 --steps 4 --checkpointing
+  "config": "moe700",
+  "batch": 1,
+  "seq": 32768,
+  "tokens_per_s": 4509,
+  "peak_alloc_gib": 12.2,
+exit=0 hottest_junction=91C
+RUN --config moe700_flex --batch 1 --seq 32768 --steps 4 --checkpointing
+  "config": "moe700_flex",
+  "batch": 1,
+  "seq": 32768,
+  "tokens_per_s": 7331,
+  "peak_alloc_gib": 12.18,
+exit=0 hottest_junction=83C
+RUN --config moe1100 --batch 1 --seq 32768 --steps 4 --checkpointing
+  "config": "moe1100",
+  "batch": 1,
+  "seq": 32768,
+  "tokens_per_s": 3405,
+  "peak_alloc_gib": 14.54,
+exit=0 hottest_junction=92C
